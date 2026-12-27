@@ -1,0 +1,11 @@
+numpy
+rank-bm25
+scikit-learn
+pymupdf
+pdfplumber
+fastapi
+fastembed
+uvicorn
+httpx
+pytest
+python-dotenv
