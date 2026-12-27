@@ -205,6 +205,8 @@ class Engine:
                 retrieval_scores=components,
             ))
         results = results[:retrieve_k]
+        for rank, result in enumerate(results, 1):
+            result['recall_rank'] = rank
         if rerank and mode == 'hybrid' and results:
             documents = [c.get('metadata', {}).get('title', '') + '\n' + c['text'] for c in results]
             logits = list(self.reranker.rerank(question, documents))
@@ -213,8 +215,10 @@ class Engine:
                 result['score'] = float(logit)
                 result['score_type'] = 'reranker_logit_higher_is_better'
             results.sort(key=lambda c: c['reranker_logit'], reverse=True)
-        if len(mentioned) <= 1:
-            results = _preserve_aggregate_candidate(question, results, k)
+            for rank, result in enumerate(results, 1):
+                result['rerank_rank'] = rank
+            if len(mentioned) <= 1:
+                results = _preserve_aggregate_candidate(question, results, k)
         if len(mentioned) > 1 and k >= len(mentioned):
             # Do not let several chunks from one company crowd out another company
             # required by a comparison question.

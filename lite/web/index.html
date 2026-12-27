@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>研读 · 金融研报助手</title>
+  <link rel="stylesheet" href="/assets/style.css">
+  <script defer src="/assets/app.js"></script>
+</head>
+<body>
+  <header>
+    <strong><span class="mark">研</span> 金融研报助手</strong>
+    <button id="reset">＋ 新对话</button>
+  </header>
+  <main>
+    <section id="welcome">
+      <h1>今天想了解哪份研报？</h1>
+      <p>输入公司、年份和指标，查看答案及对应的研报原文。</p>
+      <button class="example">远山制造2025年营业收入比2024年增加多少亿元？</button>
+      <button class="example">远山制造有哪些经营风险？</button>
+    </section>
+    <section id="messages" aria-live="polite"></section>
+  </main>
+  <form>
+    <textarea id="question" rows="2" maxlength="2000" aria-label="研报问题" placeholder="输入你的问题…" required></textarea>
+    <div class="toolbar">
+      <select id="mode" aria-label="回答模式">
+        <option value="local">本地检索</option>
+        <option value="remote">DeepSeek</option>
+      </select>
+      <small id="note">仅查看证据和本地计算</small>
+      <button id="send" aria-label="发送问题">↑</button>
+    </div>
+  </form>
+  <footer>每次提问独立检索 · Enter 发送 · Shift + Enter 换行</footer>
+</body>
+</html>

@@ -1,0 +1,35 @@
+* { box-sizing: border-box }
+body {
+  margin: 0; height: 100vh; display: flex; flex-direction: column;
+  color: #20322e; background: #f9faf9;
+  font: 15px/1.75 "Microsoft YaHei", sans-serif;
+}
+header, .toolbar, header strong { display: flex; align-items: center; gap: 12px }
+header { padding: 18px 4%; justify-content: space-between; border-bottom: 1px solid #e5eae7 }
+.mark, #send { display: grid; place-items: center; background: #166753; color: white; width: 36px; height: 36px }
+.mark { border-radius: 11px; font-size: 18px }
+button, select, textarea { font: inherit; color: inherit }
+button, select { cursor: pointer; border: 1px solid #dce4df; border-radius: 10px; padding: 6px 12px; background: white }
+button:hover { background: #edf5f1 }
+button:disabled { opacity: .5; cursor: default }
+main { flex: 1; overflow: auto; display: flex; flex-direction: column; padding: 0 24px }
+#welcome { margin: auto; text-align: center; padding: 24px 0 }
+h1 { font-size: 32px; letter-spacing: -1px; margin: 0 }
+p, small, footer { color: #65736e }
+.example { display: block; margin: 12px auto; font-size: 14px; padding: 10px 18px; color: #166753 }
+#messages, form { width: min(780px, 94%); margin: 0 auto }
+article { padding: 28px 0; overflow-wrap: anywhere }
+.user { margin: 0 0 24px auto; width: fit-content; max-width: 82%; background: #e4f1eb; padding: 10px 18px; border-radius: 18px 18px 4px 18px }
+.user, .answer, .excerpt { white-space: pre-wrap }
+.answer { font-size: 16px; margin: 8px 0 14px }
+details { padding: 12px 16px; margin: 8px 0; background: white; border: 1px solid #e1e7e3; border-radius: 12px }
+summary { cursor: pointer; color: #166753; font-size: 14px }
+.excerpt { padding-top: 12px; font-size: 14px }
+form { padding: 16px 18px 12px; border-radius: 22px; background: white; border: 1px solid #d9e2dd; box-shadow: 0 6px 24px #183c2810 }
+form:focus-within { border-color: #83b5a4 }
+textarea { width: 100%; border: 0; outline: none; resize: none; font-size: 16px; display: block; margin-bottom: 10px }
+select { font-size: 14px; background: #f6f8f7 }
+#send { margin-left: auto; border-radius: 50%; border: 0; font-size: 23px; padding: 0 }
+#send:hover { background: #104e40 }
+footer { font-size: 12px; text-align: center; padding: 12px }
+.error { color: #a34025 }

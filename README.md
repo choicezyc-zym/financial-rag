@@ -27,6 +27,8 @@ Retrieve financial evidence from Chinese annual reports, check numbers and trace
 
 ## 本地演示
 
+启动服务后打开 [聊天网页](http://127.0.0.1:8000/)，点击第一道示例题，按 Enter 发送。默认本地检索会算出 **3.81 亿元**。展开第 3 页的表格可以核对两个年份的营收。切换到 DeepSeek 需要按 [.env.example](.env.example) 配置自己的密钥。详见[项目讲解](项目讲解.md)。
+
 建议使用独立的 Python 环境。示例会创建两份虚构公司 PDF。首次加载模型需要联网下载权重，默认不调用付费生成接口。
 
 ```bash
@@ -47,5 +49,5 @@ python -m pytest -q tests
 ## 代码导航
 
 - [检索与校验](lite/rag.py) 使用 PyMuPDF、pdfplumber 处理正文与表格，结合 BM25 和 BGE 向量召回。轻量版用 NumPy 计算向量相似度，经 RRF 融合后用 BGE reranker 重排。
-- [API](lite/api.py) 默认返回检索证据和校验信息。只在显式开启生成时调用配置的外部服务，使用前应确认文档允许发送。
+- [聊天页](lite/web/index.html) 通过 [FastAPI](lite/api.py) 提交问题，展示本地计算或模型回答，以及原文、页码和排名。只在显式开启生成时调用配置的外部服务。
 - [回归测试](tests/) 覆盖数值与引用校验。表头标为千元时，每股收益和百分比可能有自己的单位，仍需检查行级单位。
